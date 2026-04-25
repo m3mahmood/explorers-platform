@@ -1,0 +1,115 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+}
+
+/* Full Background */
+body {
+    min-height: 100vh;
+    background: url("../Welcome/images/bg.PNG") no-repeat center center;
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+/* Main Container */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    color: white;
+}
+
+/* Title */
+.title {
+    font-size: 42px;
+    margin-bottom: 30px;
+}
+
+/* Subtitle */
+.subtitle {
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+/* Sections */
+.section {
+    margin-bottom: 40px;
+}
+
+/* Name Input */
+input {
+    width: 350px;
+    padding: 15px;
+    border-radius: 40px;
+    border: none;
+    outline: none;
+    font-size: 18px;
+    text-align: center;
+}
+
+/* Age Buttons */
+.age-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+.age-img {
+    width: 90px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.age-img:hover {
+    transform: scale(1.15);
+}
+
+.age-img.selected {
+    transform: scale(1.2);
+    filter: drop-shadow(0 0 20px gold);
+}
+
+/* Rocket Options */
+.rocket-options {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: nowrap;
+}
+
+.rocket-img {
+    width: 95px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.rocket-img:hover {
+    transform: scale(1.15);
+}
+
+.rocket-img.selected {
+    transform: scale(1.2);
+    filter: drop-shadow(0 0 25px white);
+}
+
+/* Start Button */
+.start-btn {
+    margin-top: 30px;
+    padding: 15px 50px;
+    font-size: 20px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(to right, #00b4d8, #48cae4);
+    color: white;
+    transition: 0.3s;
+}
+
+.start-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 25px #00b4d8;
+}

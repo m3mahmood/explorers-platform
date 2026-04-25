@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Explorer Personalization</title>
+    <link rel="stylesheet" href="style2.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1 class="title">🚀 Customize Your Rocket</h1>
+
+    <!-- Name Section -->
+    <div class="section">
+        <label>What's your name, Explorer?</label>
+        <input type="text" id="nameInput" placeholder="Enter your name">
+    </div>
+
+    <!-- Age Selection -->
+    <div class="section">
+        <label>Choose Your Age</label>
+        <div class="age-buttons">
+            <img src="images2/5.PNG" class="age-img" data-age="5">
+            <img src="images2/6.PNG" class="age-img" data-age="6">
+            <img src="images2/7.PNG" class="age-img" data-age="7">
+            <img src="images2/8.PNG" class="age-img" data-age="8">
+        </div>
+    </div>
+
+    <!-- Rocket Selection -->
+    <div class="section">
+        <label>Choose Your Rocket</label>
+        <div class="rocket-options">
+            <img src="images2/blue.PNG" class="rocket-img" data-color="blue">
+            <img src="images2/green.PNG" class="rocket-img" data-color="green">
+            <img src="images2/orange.PNG" class="rocket-img" data-color="orange">
+            <img src="images2/pink.PNG" class="rocket-img" data-color="pink">
+            <img src="images2/purple.PNG" class="rocket-img" data-color="purple">
+            <img src="images2/red.PNG" class="rocket-img" data-color="red">
+            <img src="images2/turquize.PNG" class="rocket-img" data-color="turquize">
+        </div>
+    </div>
+
+    <button class="start-btn" onclick="saveAndStart()">✨ Start Adventure ✨</button>
+
+</div>
+
+<script>
+let selectedAge = null;
+let selectedColor = null;
+
+// Age selection
+document.querySelectorAll(".age-img").forEach(img => {
+    img.addEventListener("click", function() {
+        document.querySelectorAll(".age-img").forEach(i => i.classList.remove("selected"));
+        this.classList.add("selected");
+        selectedAge = this.dataset.age;
+    });
+});
+
+// Rocket selection
+document.querySelectorAll(".rocket-img").forEach(img => {
+    img.addEventListener("click", function() {
+        document.querySelectorAll(".rocket-img").forEach(i => i.classList.remove("selected"));
+        this.classList.add("selected");
+        selectedColor = this.dataset.color;
+    });
+});
+
+function saveAndStart() {
+    const name = document.getElementById("nameInput").value.trim();
+
+    if (!name || !selectedAge || !selectedColor) {
+        alert("Please complete all selections!");
+        return;
+    }
+
+    localStorage.setItem("explorerName", name);
+    localStorage.setItem("explorerAge", selectedAge);
+    localStorage.setItem("explorerColor", selectedColor);
+
+    window.location.href = "quiz.html";
+}
+</script>
+
+</body>
+</html>
