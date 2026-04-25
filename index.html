@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+    <meta charset="UTF-8">
+    <title>المستكشفون</title>
+    <link rel="stylesheet" href="style1.css">
+</head>
+
+<body>
+
+    <!-- ⭐ Floating background stars -->
+    <div class="stars">
+        <img src="images/star1.PNG" class="star-bg star2">
+        <img src="images/star1.PNG" class="star-bg star3">
+        <img src="images/star1.PNG" class="star-bg star4">
+        
+    <img src="images/star1.PNG" class="star-bg star5">
+    <img src="images/star1.PNG" class="star-bg star6">
+    <img src="images/star1.PNG" class="star-bg star7">
+    <img src="images/star1.PNG" class="star-bg star8">
+    <img src="images/star1.PNG" class="star-bg star9">
+    <img src="images/star1.PNG" class="star-bg star10">
+
+    </div>
+
+    <!-- 🌌 Main Content -->
+    <div class="container">
+        
+        <!-- Arabic Title -->
+        <h1 class="title"> المستكشفون</h1>
+        
+        <p class="tagline">
+            Discover Your Intelligence Galaxy
+        </p>
+
+        <!-- ⭐ Start Button -->
+        <button class="start-btn">
+            <img src="images/star1.PNG" class="shooting-star" alt="star">
+            <img src="images/start.PNG" alt="Start">
+        </button>
+
+    </div>
+
+    <!-- 🪐 PLANETS BACKGROUND -->
+    <img src="images/planet1.PNG" class="planet planet1">
+    <img src="images/planet2.PNG" class="planet planet2">
+    <img src="images/planet3.PNG" class="planet planet3">
+    <img src="images/planet4.PNG" class="planet planet4">
+    <img src="images/planet5.PNG" class="planet planet5">
+    <img src="images/planet6.PNG" class="planet planet6">
+    <img src="images/planet7.PNG" class="planet planet7">
+    <img src="images/planet8.PNG" class="planet planet8">
+
+    <!-- 🚀 Button Animation Script -->
+    <script>
+        const startBtn = document.querySelector(".start-btn");
+        const shootingStar = document.querySelector(".shooting-star");
+
+        startBtn.addEventListener("click", function () {
+
+            shootingStar.classList.add("move");
+
+            setTimeout(function () {
+                window.location.href = "../Personalization/index2.html";
+            }, 1000);
+
+        });
+    </script>
+
+</body>
+</html>
