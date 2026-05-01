@@ -1,0 +1,245 @@
+@font-face {
+    font-family: 'MyArabicFont';
+    src: url('Welcome/fonts/Aref_Menna-Normal-1.ttf') format('truetype');
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'MyArabicFont', 'Comic Sans MS', cursive, sans-serif;
+    background: url("bg.PNG") no-repeat center center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 20px;
+    overflow-y: auto;
+    animation: pageFadeIn 0.6s ease both;
+}
+
+@keyframes pageFadeIn {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0);    }
+}
+
+.container {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(14px);
+    border-radius: 28px;
+    padding: 30px 25px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.35);
+    border: 1px solid rgba(255,255,255,0.15);
+}
+
+.title {
+    font-size: clamp(32px, 5vw, 52px);
+    font-family: 'MyArabicFont';
+    margin-bottom: 24px;
+}
+
+/* ===== SPACE AREA ===== */
+.space-area {
+    position: relative;
+    height: 420px;
+    margin-bottom: 30px;
+}
+
+/* ===== PLANETS ===== */
+.planet {
+    position: absolute;
+    text-align: center;
+}
+
+.planet img {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    animation: float 4s infinite ease-in-out;
+    transition: 0.6s;
+    filter: brightness(0.7);
+}
+
+.planet p {
+    margin-top: 8px;
+    font-family: 'MyArabicFont';
+    font-size: 16px;
+    opacity: 0.6;
+}
+
+/* توزيع الكواكب الأربعة */
+#planet-linguistic { left: 5%;  top: 20px; }
+#planet-logical    { right: 5%; top: 20px; }
+#planet-visual     { left: 5%;  top: 230px; }
+#planet-musical    { right: 5%; top: 230px; }
+
+/* حركة طفو */
+@keyframes float {
+    0%   { transform: translateY(0); }
+    50%  { transform: translateY(-10px); }
+    100% { transform: translateY(0); }
+}
+
+/* ===== GLOW - الكوكب الفائز ===== */
+.glow img {
+    filter: brightness(1.1);
+    animation: float 4s infinite ease-in-out, glowEffect 1.5s infinite alternate;
+}
+
+.glow p {
+    opacity: 1;
+    color: #ffd700;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+@keyframes glowEffect {
+    from { box-shadow: 0 0 20px rgba(255,215,0,0.5);  transform: scale(1); }
+    to   { box-shadow: 0 0 60px rgba(255,215,0,0.95); transform: scale(1.08); }
+}
+
+/* ===== ROCKET ===== */
+.rocket {
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    transition: all 2.5s ease-in-out;
+    z-index: 10;
+    filter: drop-shadow(0 0 12px rgba(255,200,100,0.8));
+}
+
+/* ===== INTEL BARS ===== */
+.intel-bars {
+    background: rgba(255,255,255,0.07);
+    border-radius: 18px;
+    padding: 18px 20px;
+    margin-bottom: 22px;
+    border: 1px solid rgba(255,255,255,0.12);
+}
+
+.intel-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 15px;
+    direction: rtl;
+}
+
+.intel-row:last-child { margin-bottom: 0; }
+
+.intel-row > span:first-child {
+    min-width: 85px;
+    text-align: right;
+    font-weight: bold;
+}
+
+.intel-row > span:last-child {
+    min-width: 30px;
+    color: #fbbf24;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.bar-track {
+    flex: 1;
+    height: 12px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 20px;
+    transition: width 1.5s ease;
+}
+
+.bar-fill.linguistic { background: linear-gradient(90deg, #a78bfa, #7c3aed); }
+.bar-fill.logical    { background: linear-gradient(90deg, #38bdf8, #0284c7); }
+.bar-fill.visual     { background: linear-gradient(90deg, #4ade80, #16a34a); }
+.bar-fill.musical    { background: linear-gradient(90deg, #fb923c, #ea580c); }
+
+/* ===== RESULT MESSAGE ===== */
+.result-message {
+    font-size: clamp(20px, 4vw, 28px);
+    margin-top: 10px;
+    margin-bottom: 20px;
+    font-family: 'MyArabicFont';
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 1s ease;
+    padding: 15px 22px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.12);
+    box-shadow: 0 0 25px rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.15);
+}
+
+.show-message {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.result-message strong {
+    color: #ffd700;
+    text-shadow: 0 0 10px #ffd700;
+}
+
+.result-message::after {
+    content: "✨✨✨";
+    display: block;
+    margin-top: 8px;
+    font-size: 20px;
+    animation: sparkle 1.5s infinite alternate;
+}
+
+@keyframes sparkle {
+    from { opacity: 0.4; }
+    to   { opacity: 1; }
+}
+
+/* ===== BUTTON ===== */
+.start-btn {
+    padding: 16px 40px;
+    font-size: 20px;
+    font-family: 'MyArabicFont';
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    background: linear-gradient(135deg, #fbbf24, #f472b6);
+    color: #1a0533;
+    font-weight: bold;
+    transition: 0.3s;
+    box-shadow: 0 5px 20px rgba(251,191,36,0.4);
+}
+
+.start-btn:hover {
+    transform: scale(1.06) translateY(-3px);
+    box-shadow: 0 8px 28px rgba(251,191,36,0.6);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+    .space-area { height: 360px; }
+
+    .planet img { width: 105px; height: 105px; }
+    .planet p   { font-size: 13px; }
+
+    #planet-linguistic { left: 2%;  top: 10px; }
+    #planet-logical    { right: 2%; top: 10px; }
+    #planet-visual     { left: 2%;  top: 200px; }
+    #planet-musical    { right: 2%; top: 200px; }
+}

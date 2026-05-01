@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explorer Personalization</title>
+    <link rel="stylesheet" href="style2.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="section">
+        <p class="subtitle">ما اسمك أيها المكتشف؟</p>
+        <input type="text" placeholder="اكتب اسمك هنا" id="playerName">
+    </div>
+
+    <div class="section">
+        <p class="subtitle">اختر عمرك</p>
+
+        <div class="age-buttons">
+            <img src="images2/5.PNG" class="age-img" data-age="5">
+            <img src="images2/6.PNG" class="age-img" data-age="6">
+            <img src="images2/7.PNG" class="age-img" data-age="7">
+            <img src="images2/8.PNG" class="age-img" data-age="8">
+        </div>
+    </div>
+
+    <div class="section">
+        <p class="subtitle">اختر صاروخك</p>
+
+        <div class="rocket-options">
+            <img src="images2/blue.PNG" class="rocket-img" data-rocket="blue">
+            <img src="images2/green.PNG" class="rocket-img" data-rocket="green">
+            <img src="images2/orange.PNG" class="rocket-img" data-rocket="orange">
+            <img src="images2/pink.PNG" class="rocket-img" data-rocket="pink">
+            <img src="images2/purple.PNG" class="rocket-img" data-rocket="purple">
+            <img src="images2/red.PNG" class="rocket-img" data-rocket="red">
+        </div>
+    </div>
+
+    <button class="start-btn">✨ ابدأ المغامرة ✨</button>
+
+</div>
+
+<!-- 🔥 Firebase -->
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, addDoc, collection } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAKPoKd5Lcm91YWft0_kHHurxPO5IEq-0s",
+  authDomain: "explorers-4b55e.firebaseapp.com",
+  projectId: "explorers-4b55e",
+  storageBucket: "explorers-4b55e.appspot.com",
+  messagingSenderId: "948343688646",
+  appId: "1:948343688646:web:f766fa16a15f5cc39fb6c7"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const ageButtons = document.querySelectorAll(".age-img");
+const rocketButtons = document.querySelectorAll(".rocket-img");
+const startBtn = document.querySelector(".start-btn");
+
+let selectedAge = null;
+let selectedRocket = null;
+
+// اختيار العمر
+ageButtons.forEach(btn => {
+    btn.addEventListener("click", () => {
+        ageButtons.forEach(b => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        selectedAge = btn.dataset.age;
+    });
+});
+
+// اختيار الصاروخ
+rocketButtons.forEach(btn => {
+    btn.addEventListener("click", () => {
+        rocketButtons.forEach(b => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        selectedRocket = btn.dataset.rocket;
+    });
+});
+
+// زر البداية
+startBtn.addEventListener("click", async () => {
+
+    const name = document.getElementById("playerName").value.trim();
+
+    // التحقق بدون alert
+    if (!name || !selectedAge || !selectedRocket) {
+        showError("أكمل كل الاختيارات أولاً 🚀");
+        return;
+    }
+
+    // تعطيل الزر ومنع الضغط المتكرر
+    startBtn.disabled = true;
+    startBtn.textContent = "⏳ جاري الحفظ...";
+
+    try {
+        // 🔥 حفظ في Firebase
+        await addDoc(collection(db, "players"), {
+            name:      name,
+            age:       Number(selectedAge),
+            rocket:    selectedRocket,
+            createdAt: new Date()
+        });
+
+        // حفظ محلي
+        localStorage.setItem("name",   name);
+        localStorage.setItem("age",    selectedAge);
+        localStorage.setItem("rocket", selectedRocket);
+
+        // انتقال سلس
+        startBtn.textContent = "✅ تم! جاري الانطلاق...";
+        setTimeout(() => {
+            document.body.style.transition = "opacity 0.4s ease";
+            document.body.style.opacity    = "0";
+            setTimeout(() => {
+                window.location.href = "../question1.html";
+            }, 400);
+        }, 500);
+
+    } catch (error) {
+        console.error("Error saving data:", error);
+        // في حالة خطأ Firebase انتقل مباشرة
+        localStorage.setItem("name",   name);
+        localStorage.setItem("age",    selectedAge);
+        localStorage.setItem("rocket", selectedRocket);
+        document.body.style.transition = "opacity 0.4s ease";
+        document.body.style.opacity    = "0";
+        setTimeout(() => {
+            window.location.href = "../question1.html";
+        }, 400);
+    }
+
+});
+
+/* ===== رسالة الخطأ ===== */
+function showError(msg) {
+    let el = document.getElementById("errorMsg");
+    if (!el) {
+        el = document.createElement("p");
+        el.id = "errorMsg";
+        el.style.cssText = `
+            color: #ff6b6b;
+            font-size: 16px;
+            margin-top: 12px;
+            font-family: 'MyArabicFont', cursive;
+            animation: shake 0.4s ease;
+        `;
+        startBtn.insertAdjacentElement("afterend", el);
+    }
+    el.textContent = msg;
+    el.style.animation = "none";
+    setTimeout(() => el.style.animation = "shake 0.4s ease", 10);
+    setTimeout(() => el.textContent = "", 3000);
+}
+
+</script>
+
+</body>
+</html>

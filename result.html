@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>نتيجة المستكشف</title>
+  <link rel="stylesheet" href="style4.css">
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1 class="title">✨ جاري تحديد كوكبك ✨</h1>
+
+  <div class="space-area">
+
+    <!-- الكواكب الأربعة -->
+    <div class="planet" id="planet-linguistic">
+      <img src="Welcome/images/planet3.PNG" alt="كوكب الكلمات">
+      <p>كوكب الكلمات</p>
+    </div>
+
+    <div class="planet" id="planet-logical">
+      <img src="Welcome/images/planet4.PNG" alt="كوكب الأرقام">
+      <p>كوكب الأرقام</p>
+    </div>
+
+    <div class="planet" id="planet-visual">
+      <img src="Welcome/images/planet6.PNG" alt="كوكب الألوان">
+      <p>كوكب الألوان</p>
+    </div>
+
+    <div class="planet" id="planet-musical">
+      <img src="Welcome/images/planet7.PNG" alt="الكوكب الموسيقي">
+      <p>الكوكب الموسيقي</p>
+    </div>
+
+    <!-- الصاروخ -->
+    <img src="" class="rocket" id="rocket" alt="صاروخك">
+
+  </div>
+
+  <!-- أشرطة الذكاء -->
+  <div class="intel-bars" id="intelBars">
+    <div class="intel-row">
+      <span>📖 لغوي</span>
+      <div class="bar-track"><div class="bar-fill linguistic" id="bar-linguistic"></div></div>
+      <span id="val-linguistic">0</span>
+    </div>
+    <div class="intel-row">
+      <span>🔢 منطقي</span>
+      <div class="bar-track"><div class="bar-fill logical" id="bar-logical"></div></div>
+      <span id="val-logical">0</span>
+    </div>
+    <div class="intel-row">
+      <span>👀 بصري</span>
+      <div class="bar-track"><div class="bar-fill visual" id="bar-visual"></div></div>
+      <span id="val-visual">0</span>
+    </div>
+    <div class="intel-row">
+      <span>🎵 موسيقي</span>
+      <div class="bar-track"><div class="bar-fill musical" id="bar-musical"></div></div>
+      <span id="val-musical">0</span>
+    </div>
+  </div>
+
+  <div class="result-message" id="resultMessage"></div>
+
+  <button class="start-btn" onclick="goNext()">
+    🚀 ابدأ رحلتك
+  </button>
+
+</div>
+
+<script type="module">
+
+import { initializeApp }                    from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, addDoc, collection } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* 🔥 Firebase Config - نفس الإعداد من صفحة التعريف */
+const firebaseConfig = {
+  apiKey:            "AIzaSyAKPoKd5Lcm91YWft0_kHHurxPO5IEq-0s",
+  authDomain:        "explorers-4b55e.firebaseapp.com",
+  projectId:         "explorers-4b55e",
+  storageBucket:     "explorers-4b55e.appspot.com",
+  messagingSenderId: "948343688646",
+  appId:             "1:948343688646:web:f766fa16a15f5cc39fb6c7"
+};
+
+const app = initializeApp(firebaseConfig);
+const db  = getFirestore(app);
+
+/* ===== أنواع الذكاء ===== */
+const INTEL_CONFIG = {
+  linguistic: { max: 3, label: "لغوي"    },
+  logical:    { max: 2, label: "منطقي"   },
+  visual:     { max: 1, label: "بصري"    },
+  musical:    { max: 1, label: "موسيقي"  }
+};
+
+/* ===== تحديد الكوكب بناءً على أعلى ذكاء ===== */
+function getDominantType(scores) {
+  let best = "linguistic", bestVal = -1;
+  for (const [type, score] of Object.entries(scores)) {
+    const normalized = score / INTEL_CONFIG[type].max;
+    if (normalized > bestVal) { bestVal = normalized; best = type; }
+  }
+  return best;
+}
+
+const PLANET_NAMES = {
+  linguistic: "كوكب الكلمات",
+  logical:    "كوكب الأرقام",
+  visual:     "كوكب الألوان",
+  musical:    "الكوكب الموسيقي"
+};
+
+window.addEventListener("DOMContentLoaded", async () => {
+
+  const rawScores  = localStorage.getItem("scores");
+  const scores     = rawScores ? JSON.parse(rawScores) : { linguistic: 0, logical: 0, visual: 0, musical: 0 };
+  const name       = localStorage.getItem("name")   || "المستكشف";
+  const rocketColor= localStorage.getItem("rocket") || "blue";
+
+  /* صورة الصاروخ */
+  const rocket = document.getElementById("rocket");
+  rocket.src   = `Personalization/images2/${rocketColor}.PNG`;
+
+  /* أشرطة الذكاء */
+  for (const [type, score] of Object.entries(scores)) {
+    const max   = INTEL_CONFIG[type].max;
+    const pct   = Math.round((score / max) * 100);
+    document.getElementById(`bar-${type}`).style.width = pct + "%";
+    document.getElementById(`val-${type}`).textContent = score + "/" + max;
+  }
+
+  /* الكوكب المناسب */
+  const dominant   = getDominantType(scores);
+  const planetEl   = document.getElementById(`planet-${dominant}`);
+  const planetName = PLANET_NAMES[dominant];
+
+  /* حفظ النتيجة للرحلة */
+  localStorage.setItem("dominantType", dominant);
+  localStorage.setItem("planetName",   planetName);
+
+  /* حركة الطيران بعد ثانية ونصف */
+  setTimeout(async () => {
+
+    planetEl.classList.add("glow");
+
+    const pRect = planetEl.getBoundingClientRect();
+    const cRect = planetEl.parentElement.getBoundingClientRect();
+    const tx    = pRect.left - cRect.left + pRect.width  / 2 - rocket.offsetWidth  / 2;
+    const ty    = pRect.top  - cRect.top  + pRect.height / 2 - rocket.offsetHeight / 2;
+
+    rocket.style.left   = tx + "px";
+    rocket.style.top    = ty + "px";
+    rocket.style.bottom = "auto";
+
+    const resultEl = document.getElementById("resultMessage");
+    resultEl.innerHTML = `🌟 ${name} أنت تنتمي إلى <strong>${planetName}</strong> 🚀`;
+    resultEl.classList.add("show-message");
+
+    /* 🔥 حفظ النتيجة في Firebase */
+    try {
+      await addDoc(collection(db, "results"), {
+        name:      name,
+        scores:    scores,
+        planet:    planetName,
+        dominant:  dominant,
+        rocket:    rocketColor,
+        createdAt: new Date()
+      });
+    } catch(err) {
+      console.log("Firebase error:", err);
+    }
+
+  }, 1500);
+
+});
+
+window.goNext = function () {
+  document.body.style.transition = "opacity 0.4s ease";
+  document.body.style.opacity    = "0";
+  setTimeout(() => {
+    window.location.href = "mission.html";
+  }, 400);
+};
+
+</script>
+
+</body>
+</html>

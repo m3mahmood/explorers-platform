@@ -3,68 +3,82 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>المستكشفون</title>
-    <link rel="stylesheet" href="style1.css">
+    <link rel="stylesheet" href="Welcome/style1.css">
 </head>
 
 <body>
 
-    <!-- ⭐ Floating background stars -->
     <div class="stars">
-        <img src="images/star1.PNG" class="star-bg star2">
-        <img src="images/star1.PNG" class="star-bg star3">
-        <img src="images/star1.PNG" class="star-bg star4">
-        
-    <img src="images/star1.PNG" class="star-bg star5">
-    <img src="images/star1.PNG" class="star-bg star6">
-    <img src="images/star1.PNG" class="star-bg star7">
-    <img src="images/star1.PNG" class="star-bg star8">
-    <img src="images/star1.PNG" class="star-bg star9">
-    <img src="images/star1.PNG" class="star-bg star10">
-
+        <img src="Welcome/images/star1.PNG" class="star-bg star2" alt="">
+        <img src="Welcome/images/star1.PNG" class="star-bg star3" alt="">
+        <img src="Welcome/images/star1.PNG" class="star-bg star4" alt="">
+        <img src="Welcome/images/star1.PNG" class="star-bg star5" alt="">
+        <img src="Welcome/images/star1.PNG" class="star-bg star6" alt="">
+        <img src="Welcome/images/star1.PNG" class="star-bg star7" alt="">
+        <img src="Welcome/images/star1.PNG" class="star-bg star8" alt="">
+        <img src="Welcome/images/star1.PNG" class="star-bg star9" alt="">
+        <img src="Welcome/images/star1.PNG" class="star-bg star10" alt="">
     </div>
 
-    <!-- 🌌 Main Content -->
     <div class="container">
-        
-        <!-- Arabic Title -->
-        <h1 class="title"> المستكشفون</h1>
-        
-        <p class="tagline">
-            Discover Your Intelligence Galaxy
-        </p>
+        <h1 class="title">المستكشفون</h1>
 
-        <!-- ⭐ Start Button -->
+        <p class="tagline">اكتشف مجرة ذكائك</p>
+
         <button class="start-btn">
-            <img src="images/star1.PNG" class="shooting-star" alt="star">
-            <img src="images/start.PNG" alt="Start">
+            <img src="Welcome/images/star1.PNG" class="shooting-star" alt="star">
+            <img src="Welcome/images/start.PNG" alt="Start">
         </button>
-
     </div>
 
-    <!-- 🪐 PLANETS BACKGROUND -->
-    <img src="images/planet1.PNG" class="planet planet1">
-    <img src="images/planet2.PNG" class="planet planet2">
-    <img src="images/planet3.PNG" class="planet planet3">
-    <img src="images/planet4.PNG" class="planet planet4">
-    <img src="images/planet5.PNG" class="planet planet5">
-    <img src="images/planet6.PNG" class="planet planet6">
-    <img src="images/planet7.PNG" class="planet planet7">
-    <img src="images/planet8.PNG" class="planet planet8">
+    <img src="Welcome/images/planet1.PNG" class="planet planet1" alt="">
+    <img src="Welcome/images/planet2.PNG" class="planet planet2" alt="">
+    <img src="Welcome/images/planet3.PNG" class="planet planet3" alt="">
+    <img src="Welcome/images/planet4.PNG" class="planet planet4" alt="">
+    <img src="Welcome/images/planet5.PNG" class="planet planet5" alt="">
+    <img src="Welcome/images/planet6.PNG" class="planet planet6" alt="">
+    <img src="Welcome/images/planet7.PNG" class="planet planet7" alt="">
+    <img src="Welcome/images/planet8.PNG" class="planet planet8" alt="">
 
-    <!-- 🚀 Button Animation Script -->
     <script>
         const startBtn = document.querySelector(".start-btn");
-        const shootingStar = document.querySelector(".shooting-star");
 
         startBtn.addEventListener("click", function () {
+            // تشغيل حركة الطيران
+            startBtn.classList.add("move-left");
 
-            shootingStar.classList.add("move");
+            // صوت النقر
+            try {
+                const ctx  = new (window.AudioContext || window.webkitAudioContext)();
+                const osc  = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.frequency.value = 520;
+                osc.type = "sine";
+                gain.gain.setValueAtTime(0.2, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.6);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.6);
+            } catch(e) {}
 
+            // الانتقال بعد انتهاء الحركة
             setTimeout(function () {
-                window.location.href = "../Personalization/index2.html";
-            }, 1000);
+                document.body.style.transition = "opacity 0.4s ease";
+                document.body.style.opacity    = "0";
+                setTimeout(function () {
+                    window.location.href = "Personalization/index2.html";
+                }, 400);
+            }, 900);
+        });
 
+        // fade-in عند تحميل الصفحة
+        document.body.style.opacity    = "0";
+        document.body.style.transition = "opacity 0.6s ease";
+        window.addEventListener("load", function () {
+            document.body.style.opacity = "1";
         });
     </script>
 
